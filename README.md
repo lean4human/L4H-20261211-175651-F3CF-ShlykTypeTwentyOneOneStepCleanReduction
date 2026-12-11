@@ -18,9 +18,11 @@ Authors: Trureturing
 
 Location: Trureturing problem dossier, Problem and Gap sections and the first row of the Triage table. Companion Blueprint, Definition One point One and its commentary.
 
+Registration kind: `written-result`
+
 Vladimir A. Shlyk introduced the coefficient type and reported its vertex-replacement reduction as unproven in Section Three point Four. Trureturing posed the exact question for every specified starting simplex with a unique interior lattice point and unrestricted extra boundary cardinality. The team gave a counterexample to that formulation.
 
-Previous manuscript commit: `79653f94a7d59da282699888fef2346fd24735b5`
+Previous manuscript commit: `7243805e1476bb18ff9caae09516af0553c5cac3`
 
 ## 中文题名
 
