@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-175651-F3CF-ShlykTypeTwentyOneOneStepCleanReduction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, let $x$ be a partition of $n$ of convexity index five. Let $v_1,\\ldots,v_5$ be affinely independent partitions of $n$ that represent $x$ with coefficient type $t_{21}$, and suppose $x$ is the unique lattice point in the relative interior of $S=\\operatorname{conv}(v_1,\\ldots,v_5)$. Must there exist a nonvertex lattice point $q$ on the relative boundary of $S$ and a vertex $v_j$ such that replacing $v_j$ by $q$ gives a four-dimensional simplex whose lattice points are exactly its five vertices and $x$, with $x$ in the relative interior?",
+          "title": "One-step clean reduction for Shlyk’s type twenty-one simplices",
+          "value": "Tests whether a coefficient type alone guarantees a single vertex replacement to a clean simplex for each eligible starting configuration."
+        },
+        "zh": {
+          "statement": "对任意正整数 $n$，设 $x$ 是 $n$ 的一个凸性指标为五的分拆。设 $v_1,\\ldots,v_5$ 是 $n$ 的五个仿射无关分拆，它们给出 $x$ 的一个 $t_{21}$ 型表示，且 $x$ 是 $S=\\operatorname{conv}(v_1,\\ldots,v_5)$ 相对内部唯一的格点。是否一定存在相对边界上异于各顶点的格点 $q$ 和一个顶点 $v_j$，使得用 $q$ 替换 $v_j$ 后，所得单纯形仍为四维，其格点恰为五个顶点和 $x$，且 $x$ 位于其相对内部？",
+          "title": "Shlyk 二十一型单纯形的一步洁净化问题",
+          "value": "检验对每个符合条件的给定起始单纯形，仅凭系数类型能否保证一步顶点替换即可得到洁净单纯形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir A. Shlyk"
+        ],
+        "locator": "Section Three point Four, paragraph on analytic reduction of non-clean representations, page Twelve",
+        "path": "README.md",
+        "prior_credit": "Shlyk raised the unresolved vertex replacement question. The Trureturing dossier supplies the formulation for each specified starting simplex with a unique interior lattice point and arbitrary extra boundary points, and gives a counterexample to that formulation.",
+        "revision": "79653f94a7d59da282699888fef2346fd24735b5",
+        "sha256": "61eeabaa1ae09864fe20dfa0af0e312e88c829cf53ffa4c54bb7cf556f85fc42"
+      },
+      "state": "preparing",
+      "target_digest": "69f8387ca0bcd2070dce3692d08198ac7965453fa58fee9bc3fa340a6c2b0f81"
+    }
+  }
 }
