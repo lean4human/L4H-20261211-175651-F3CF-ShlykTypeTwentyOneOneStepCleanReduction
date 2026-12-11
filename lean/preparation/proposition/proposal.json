@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$ and every partition $x$ of $n$ of convexity index five, consider each choice of five affinely independent partitions $v_1,\\ldots,v_5$ of $n$ that represent $x$ with coefficient type $t_{21}$.",
+      "id": "universal-starting-simplex",
+      "lean_fragment": "    ∀ (p : Fin n → ℕ) (v : Fin 5 → Fin n → ℕ),\n      0 < n → isPartition p → exactIndexFive p → independent v →\n      (∃ σ : Equiv.Perm (Fin 5), represents 5 p v (weights ∘ σ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partition of $n$ is a multiplicity vector $p\\in\\mathbb{Z}_{\\ge 0}^{n}$ with $\\sum_{s=1}^{n} s p_s=n$. Its convexity index is the least number of distinct other partitions of $n$ that express it as a convex combination with strictly positive real weights. Type $t_{21}$ means the five weights $\\frac{1}{21}(7,5,4,4,1)$ up to permutation. Lattice points are taken in $\\mathbb{Z}^n$.",
+      "id": "partition-and-ambient-lattice",
+      "lean_fragment": "    let isPartition (p : Fin n → ℕ) : Prop :=\n      ∑ s : Fin n, (s.val + 1) * p s = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its convexity index is the least number of distinct other partitions of $n$ that express it as a convex combination with strictly positive real weights.",
+      "id": "exact-convexity-index",
+      "lean_fragment": "    let combines (r : ℕ) (p : Fin n → ℕ) (v : Fin r → Fin n → ℕ)\n        (w : Fin r → ℝ) : Prop :=\n      (∑ i, w i = 1) ∧ ∀ s, (p s : ℝ) = ∑ i, w i * (v i s : ℝ)\n    let represents (r : ℕ) (p : Fin n → ℕ) (v : Fin r → Fin n → ℕ)\n        (w : Fin r → ℝ) : Prop :=\n      Function.Injective v ∧ (∀ i, isPartition (v i)) ∧ (∀ i, v i ≠ p) ∧\n        (∀ i, 0 < w i) ∧ combines r p v w\n    let exactIndexFive (p : Fin n → ℕ) : Prop :=\n      (∃ (v : Fin 5 → Fin n → ℕ) (w : Fin 5 → ℝ), represents 5 p v w) ∧\n        ∀ (r : ℕ) (v : Fin r → Fin n → ℕ) (w : Fin r → ℝ),\n          represents r p v w → 5 ≤ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Type $t_{21}$ means the five weights $\\frac{1}{21}(7,5,4,4,1)$ up to permutation.",
+      "id": "permuted-coefficient-type",
+      "lean_fragment": "    let weights : Fin 5 → ℝ := ![7/21, 5/21, 4/21, 4/21, 1/21]\n    ∀ (p : Fin n → ℕ) (v : Fin 5 → Fin n → ℕ),\n      0 < n → isPartition p → exactIndexFive p → independent v →\n      (∃ σ : Equiv.Perm (Fin 5), represents 5 p v (weights ∘ σ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $x$ is the unique lattice point in the relative interior of $S=\\operatorname{conv}(v_1,\\ldots,v_5)$.",
+      "id": "unique-original-relative-interior",
+      "lean_fragment": "      (∃ σ : Equiv.Perm (Fin 5), represents 5 p v (weights ∘ σ)) →\n      (∀ q : Fin n → ℕ, isPartition q → inInterior v q → q = p) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number of extra boundary lattice points is unrestricted. The inserted point may be any nonvertex lattice point on the relative boundary of the starting simplex.",
+      "id": "extra-boundary-candidate",
+      "lean_fragment": "    let extraBoundary (v : Fin 5 → Fin n → ℕ) (p : Fin n → ℕ) : Prop :=\n      isPartition p ∧ inSimplex v p ∧ ¬ inInterior v p ∧ p ∉ Set.range v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist a lattice point $q$ on the relative boundary of $S$, distinct from its five vertices, and a vertex $v_j$ such that replacing $v_j$ by $q$ gives a four-dimensional simplex whose lattice points are exactly its five vertices and $x$, with $x$ in its relative interior?",
+      "id": "one-update-and-clean-output",
+      "lean_fragment": "    let clean (v : Fin 5 → Fin n → ℕ) (p : Fin n → ℕ) : Prop :=\n      independent v ∧ inInterior v p ∧\n        ∀ q : Fin n → ℕ, isPartition q → inSimplex v q → q = p ∨ q ∈ Set.range v\n    let weights : Fin 5 → ℝ := ![7/21, 5/21, 4/21, 4/21, 1/21]\n    ∀ (p : Fin n → ℕ) (v : Fin 5 → Fin n → ℕ),\n      0 < n → isPartition p → exactIndexFive p → independent v →\n      (∃ σ : Equiv.Perm (Fin 5), represents 5 p v (weights ∘ σ)) →\n      (∀ q : Fin n → ℕ, isPartition q → inInterior v q → q = p) →\n      ∃ (q : Fin n → ℕ) (j : Fin 5), extraBoundary v q ∧ clean (Function.update v j q) p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-af7da8070012238ace563e425b5c1aecabf4adef",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes partition multiplicities, convexity index exactly five, and the replacement of one vertex by a relative boundary lattice point. The desired simplex has dimension four, keeps the same interior center, and has exactly the five vertices and the center as lattice points.",
+      "credit": "Vladimir A. Shlyk described the coefficient type and the reduction problem. Trureturing stated the exact question for each specified starting simplex and gave the written counterexample in its dossier. The companion Blueprint records the fixed Lean disproof.",
+      "motivation": "Shlyk showed how replacing a vertex with an extra boundary lattice point produces a clean partition simplex for several coefficient types. Trureturing asked whether one replacement suffices for every specified type twenty-one simplex whose center is its only relative interior lattice point.",
+      "statement": "For every positive integer $n$ and every partition $x$ of $n$ of convexity index five, consider each choice of five affinely independent partitions $v_1,\\ldots,v_5$ of $n$ that represent $x$ with coefficient type $t_{21}$. Suppose $x$ is the unique lattice point in the relative interior of $S=\\operatorname{conv}(v_1,\\ldots,v_5)$. Must there exist a lattice point $q$ on the relative boundary of $S$, distinct from its five vertices, and a vertex $v_j$ such that replacing $v_j$ by $q$ gives a four-dimensional simplex whose lattice points are exactly its five vertices and $x$, with $x$ in its relative interior?",
+      "title": "Trureturing’s one-step clean reduction question for type twenty-one simplices"
+    },
+    "zh": {
+      "contribution": "目标用重数向量表示整数分拆，要求凸性指标恰等于五，并用一个相对边界格点替换一个顶点。所求单纯形为四维，原中心仍在相对内部，格点恰为五个顶点和该中心。",
+      "credit": "Vladimir A. Shlyk 说明了这一系数类型和约化问题。Trureturing 在档案中明确提出对每个给定起始单纯形的问法，并给出书面反例。配套 Blueprint 登记了固定的 Lean 否证。",
+      "motivation": "Shlyk 说明了其中几种系数类型如何通过一个额外边界格点替换一个顶点，得到洁净分拆单纯形。Trureturing 的问题是，若中心是唯一的相对内部格点，是否每个给定的二十一型单纯形都能通过一次替换得到洁净单纯形。",
+      "statement": "对任意正整数 $n$ 和 $n$ 的任意凸性指标为五的分拆 $x$，考虑每一组给出 $x$ 的 $t_{21}$ 型表示的五个仿射无关分拆 $v_1,\\ldots,v_5$。设 $x$ 是 $S=\\operatorname{conv}(v_1,\\ldots,v_5)$ 相对内部唯一的格点。是否一定存在 $S$ 相对边界上异于其五个顶点的格点 $q$ 和一个顶点 $v_j$，使得用 $q$ 替换 $v_j$ 后，所得单纯形仍为四维，其格点恰为五个顶点和 $x$，且 $x$ 位于所得单纯形的相对内部？",
+      "title": "Trureturing 的二十一型单纯形一步洁净化问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-175651-F3CF-ShlykTypeTwentyOneOneStepCleanReduction",
+  "review_scope": {
+    "boundary_cases": "Zero multiplicities are valid. An eligible input has a unique relative interior lattice point. The candidate excludes every old vertex and can lie on any proper face. The output must retain dimension four and has exactly one relative interior lattice point.",
+    "correspondence": {
+      "conclusion": "The target asks for one extra boundary lattice point and one vertex to replace. The new simplex must be four-dimensional with the same strictly interior center and no lattice points beyond that center and its five vertices.",
+      "correspondence": "The quantifiers, finite coordinate representations, affine independence, relative boundary and clean conclusion agree between both frozen readings and the target. Each anchor is a contiguous excerpt of the corresponding frozen file.",
+      "definitions": "Partitions are natural multiplicity vectors of the given total. Convex combinations are coordinatewise with real weights. Strict positivity gives relative interior, and affine independence gives dimension four.",
+      "hypotheses": "The total is positive and the center has exact convexity index five. Each specified input consists of five affinely independent same-total partitions representing the center with the indicated permuted weights and with no other interior lattice point.",
+      "reviewer": "site-review-qhqNabCCITg2AGpwp07yFsWt11Z9dFgCuB2FxPXQSFE",
+      "scope": "The fixed Trureturing dossier poses and answers the universal question for each specified starting simplex in the same version. Shlyk supplies the motivating reduction and describes a facet barycenter. The dossier separately poses the question allowing the starting simplex to be chosen for each center.",
+      "source_statement": "The fixed Trureturing dossier states the question for every specified starting simplex. Blueprint Definition One point One records the precise proposition, and Section Three point Four of Shlyk’s paper supplies its motivation."
+    },
+    "dependencies": "The target imports Mathlib and defines its predicates locally. Shlyk’s definition and coefficient list inform the mathematical reading. The fixed upstream result is used by the separate candidate disproof.",
+    "domains": "Positive natural totals, natural multiplicities indexed by positive part sizes, real convex coefficients, and the ambient integer lattice give the domains. The target uses same-total partition vectors to capture every lattice point of the relevant simplices.",
+    "nonvacuity": "The fixed dossier demonstrates an eligible starting simplex of total 45177903802221246 with an exact-index-five center and five extra boundary points. This witness also supplies the refutation of the universal conclusion.",
+    "preparer": "site-publication-af7da8070012238ace563e425b5c1aecabf4adef",
+    "reviewer": "site-review-qhqNabCCITg2AGpwp07yFsWt11Z9dFgCuB2FxPXQSFE",
+    "source_sha256": "67afe5287358040528d4d44622f772256fc2a1272352d633eee3cf82dc46db9a",
+    "target_digest": "69f8387ca0bcd2070dce3692d08198ac7965453fa58fee9bc3fa340a6c2b0f81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Trureturing"
+    ],
+    "locator": "Trureturing problem dossier, Problem and Gap sections and the first row of the Triage table. Companion Blueprint, Definition One point One and its commentary.",
+    "path": "README.md",
+    "prior_credit": "Vladimir A. Shlyk introduced the coefficient type and reported its vertex-replacement reduction as unproven in Section Three point Four. Trureturing posed the exact question for every specified starting simplex with a unique interior lattice point and unrestricted extra boundary cardinality. The team gave a counterexample to that formulation.",
+    "revision": "af7da8070012238ace563e425b5c1aecabf4adef",
+    "sha256": "67afe5287358040528d4d44622f772256fc2a1272352d633eee3cf82dc46db9a"
+  },
+  "source_digest": "67afe5287358040528d4d44622f772256fc2a1272352d633eee3cf82dc46db9a",
+  "sources": {
+    "README.md": {
+      "sha256": "67afe5287358040528d4d44622f772256fc2a1272352d633eee3cf82dc46db9a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    let isPartition (p : Fin n → ℕ) : Prop :=\n      ∑ s : Fin n, (s.val + 1) * p s = n\n    let combines (r : ℕ) (p : Fin n → ℕ) (v : Fin r → Fin n → ℕ)\n        (w : Fin r → ℝ) : Prop :=\n      (∑ i, w i = 1) ∧ ∀ s, (p s : ℝ) = ∑ i, w i * (v i s : ℝ)\n    let represents (r : ℕ) (p : Fin n → ℕ) (v : Fin r → Fin n → ℕ)\n        (w : Fin r → ℝ) : Prop :=\n      Function.Injective v ∧ (∀ i, isPartition (v i)) ∧ (∀ i, v i ≠ p) ∧\n        (∀ i, 0 < w i) ∧ combines r p v w\n    let exactIndexFive (p : Fin n → ℕ) : Prop :=\n      (∃ (v : Fin 5 → Fin n → ℕ) (w : Fin 5 → ℝ), represents 5 p v w) ∧\n        ∀ (r : ℕ) (v : Fin r → Fin n → ℕ) (w : Fin r → ℝ),\n          represents r p v w → 5 ≤ r\n    let inSimplex (v : Fin 5 → Fin n → ℕ) (p : Fin n → ℕ) : Prop :=\n      ∃ w : Fin 5 → ℝ, (∀ i, 0 ≤ w i) ∧ combines 5 p v w\n    let inInterior (v : Fin 5 → Fin n → ℕ) (p : Fin n → ℕ) : Prop :=\n      ∃ w : Fin 5 → ℝ, (∀ i, 0 < w i) ∧ combines 5 p v w\n    let independent (v : Fin 5 → Fin n → ℕ) : Prop :=\n      AffineIndependent ℝ (fun i s => (v i s : ℝ))\n    let extraBoundary (v : Fin 5 → Fin n → ℕ) (p : Fin n → ℕ) : Prop :=\n      isPartition p ∧ inSimplex v p ∧ ¬ inInterior v p ∧ p ∉ Set.range v\n    let clean (v : Fin 5 → Fin n → ℕ) (p : Fin n → ℕ) : Prop :=\n      independent v ∧ inInterior v p ∧\n        ∀ q : Fin n → ℕ, isPartition q → inSimplex v q → q = p ∨ q ∈ Set.range v\n    let weights : Fin 5 → ℝ := ![7/21, 5/21, 4/21, 4/21, 1/21]\n    ∀ (p : Fin n → ℕ) (v : Fin 5 → Fin n → ℕ),\n      0 < n → isPartition p → exactIndexFive p → independent v →\n      (∃ σ : Equiv.Perm (Fin 5), represents 5 p v (weights ∘ σ)) →\n      (∀ q : Fin n → ℕ, isPartition q → inInterior v q → q = p) →\n      ∃ (q : Fin n → ℕ) (j : Fin 5), extraBoundary v q ∧ clean (Function.update v j q) p\n",
+    "state": "preparing",
+    "target_digest": "69f8387ca0bcd2070dce3692d08198ac7965453fa58fee9bc3fa340a6c2b0f81"
+  },
+  "target_id": "proposition"
+}
