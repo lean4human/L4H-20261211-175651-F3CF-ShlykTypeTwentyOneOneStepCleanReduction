@@ -24,6 +24,30 @@
           "value": "检验对每个符合条件的二十一型起始单纯形，一次顶点替换是否足以得到洁净单纯形。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero multiplicities are valid. An eligible input has a unique relative interior lattice point. The candidate excludes every old vertex and can lie on any proper face. The output must retain dimension four and has exactly one relative interior lattice point.",
+        "correspondence": {
+          "conclusion": "The target asks for one extra boundary lattice point and one vertex to replace. The new simplex must be four-dimensional with the same strictly interior center and no lattice points beyond that center and its five vertices.",
+          "correspondence": "The quantifiers, finite coordinate representations, affine independence, relative boundary and clean conclusion agree between both frozen readings and the target. Each anchor is a contiguous excerpt of the corresponding frozen file.",
+          "definitions": "Partitions are natural multiplicity vectors of the given total. Convex combinations are coordinatewise with real weights. Strict positivity gives relative interior, and affine independence gives dimension four.",
+          "hypotheses": "The total is positive and the center has exact convexity index five. Each specified input consists of five affinely independent same-total partitions representing the center with the indicated permuted weights and with no other interior lattice point.",
+          "reviewer": "site-review-qhqNabCCITg2AGpwp07yFsWt11Z9dFgCuB2FxPXQSFE",
+          "scope": "The fixed Trureturing dossier poses and answers the universal question for each specified starting simplex in the same version. Shlyk supplies the motivating reduction and describes a facet barycenter. The dossier separately poses the question allowing the starting simplex to be chosen for each center.",
+          "source_statement": "The fixed Trureturing dossier states the question for every specified starting simplex. Blueprint Definition One point One records the precise proposition, and Section Three point Four of Shlyk’s paper supplies its motivation."
+        },
+        "dependencies": "The target imports Mathlib and defines its predicates locally. Shlyk’s definition and coefficient list inform the mathematical reading. The fixed upstream result is used by the separate candidate disproof.",
+        "domains": "Positive natural totals, natural multiplicities indexed by positive part sizes, real convex coefficients, and the ambient integer lattice give the domains. The target uses same-total partition vectors to capture every lattice point of the relevant simplices.",
+        "evidence": {
+          "audit_sha256": "fd3a3369a484ee7c5879f727d628d11b8f50be112985b93c4286fec484cfdd7c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f5cdad7f6a368105b95dfebfb277498b0c85fd6358d92412403d7b04ed16b28c"
+        },
+        "nonvacuity": "The fixed dossier demonstrates an eligible starting simplex of total 45177903802221246 with an exact-index-five center and five extra boundary points. This witness also supplies the refutation of the universal conclusion.",
+        "preparer": "site-publication-af7da8070012238ace563e425b5c1aecabf4adef",
+        "reviewer": "site-review-qhqNabCCITg2AGpwp07yFsWt11Z9dFgCuB2FxPXQSFE",
+        "source_sha256": "67afe5287358040528d4d44622f772256fc2a1272352d633eee3cf82dc46db9a",
+        "target_digest": "69f8387ca0bcd2070dce3692d08198ac7965453fa58fee9bc3fa340a6c2b0f81"
+      },
       "source": {
         "authors": [
           "Trureturing"
@@ -34,7 +58,7 @@
         "revision": "af7da8070012238ace563e425b5c1aecabf4adef",
         "sha256": "67afe5287358040528d4d44622f772256fc2a1272352d633eee3cf82dc46db9a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "69f8387ca0bcd2070dce3692d08198ac7965453fa58fee9bc3fa340a6c2b0f81"
     }
   }

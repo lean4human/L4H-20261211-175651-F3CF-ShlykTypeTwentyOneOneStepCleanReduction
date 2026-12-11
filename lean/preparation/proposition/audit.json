@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The implication has an explicit positive-total gate. A positive total having no eligible tuple imposes no replacement obligation.",
+      "clause": "universal-starting-simplex",
+      "conclusion": "Each eligible tuple has its own proposed replacement witness. The witness can depend on the total, center, and given tuple.",
+      "definitions": "An affinely independent family of five real multiplicity vectors is the vertex family of a four-dimensional simplex.",
+      "dependencies": "The outer total binder is on line six. The definitions of partition, index, affine independence, and representation supply the conditions on lines thirty-two through thirty-four.",
+      "hypotheses": "The center is a partition of exact index five. The given tuple must be affinely independent and must represent the center with the specified type.",
+      "nonvacuity": "The fixed eight-part construction supplies a positive total, a valid exact-index-five center, and an affinely independent ordered start of the stated type.",
+      "quantifiers": "The outer quantification covers every natural total, every candidate center, and every specified ordered five-tuple of vertices. The implication restricts the total to positive values.",
+      "scope_and_credit": "The dossier Problem and Gap sections and Blueprint Definition One point One attribute this per-starting-simplex formulation to Trureturing. Shlyk supplies the coefficient type and motivation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero multiplicities are allowed at any coordinate. Part sizes beyond the total have zero multiplicity, and size one is represented by finite index value zero.",
+      "clause": "partition-and-ambient-lattice",
+      "conclusion": "An ambient integer lattice point of either relevant simplex corresponds to a same-total natural multiplicity vector, so the restriction to partitions preserves the lattice-point tests.",
+      "definitions": "The finite index has value one less than the part size. Natural multiplicities provide coordinatewise integrality and nonnegativity, and the weighted sum fixes the total.",
+      "dependencies": "The real coercion in the coordinate equations and affine independence places the natural vectors in the ambient real vector space of the same dimension.",
+      "hypotheses": "The center and starting vertices satisfy the same weighted sum. A point in their convex hull inherits nonnegative coordinates and that sum by convexity and linearity.",
+      "nonvacuity": "The source witness uses eight positive part sizes and extends the multiplicity vectors by zero at every other coordinate.",
+      "quantifiers": "For each fixed positive total, the partition predicate applies to any multiplicity vector with one coordinate per positive part size through that total.",
+      "scope_and_credit": "Shlyk Section One point One and the dossier Problem section use multiplicity coordinates. The Blueprint explains explicitly why the full ambient lattice test agrees with the partition predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights are excluded. A repeated partition can be consolidated into a single positive term, and an empty tuple fails the weight normalization.",
+      "clause": "exact-convexity-index",
+      "conclusion": "The minimum of the allowed lengths is exactly five, which is the input condition used in the outer implication.",
+      "definitions": "A representation is injectively indexed, consists of other same-total partitions, and has strictly positive real weights summing to one with coordinatewise reconstruction.",
+      "dependencies": "The representation predicate uses the weighted partition equation and the normalized coordinate equations. ExactIndexFive uses the same predicate for existence and the lower bound.",
+      "hypotheses": "The center has a valid representation with five terms. The universal lower bound ranges over all other partitions of the total, including partitions beyond the selected vertices.",
+      "nonvacuity": "The dossier gives the five-term witness and a separate lower bound on arbitrary positive representations for its center.",
+      "quantifiers": "Exact index five requires one representation of length five and a lower bound on the length of every valid representation of arbitrary finite size.",
+      "scope_and_credit": "Shlyk Section One point Two and Equation Twelve give the index background. The dossier and Blueprint set out the exact same-total positive representation used in this derived question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The repeated weight four twenty-firsts makes some index permutations equivalent. The predicate also admits the original ordering via the identity permutation.",
+      "clause": "permuted-coefficient-type",
+      "conclusion": "The coefficient predicate is independent of vertex order and permits every arrangement of the stated five weights.",
+      "definitions": "The ordered weights are seven, five, four, four, and one, each divided by twenty-one. They are positive and sum to one.",
+      "dependencies": "The type check uses the finite permutation of the real weight vector and the same definition of positive representation as the exact-index gate.",
+      "hypotheses": "The permuted weights must genuinely represent the given center by the given vertices using the normalized coordinate equations.",
+      "nonvacuity": "The fixed counterexample has its vertices in the displayed coefficient order, so the identity permutation supplies this input witness.",
+      "quantifiers": "An input qualifies if some permutation of the five indices assigns the listed real weights to its given vertices.",
+      "scope_and_credit": "Shlyk Section Three point Four provides the coefficient vector. The repository-derived assertion uses coefficient type to specify eligible inputs, and the dossier discusses the separate centroid reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A point with a zero barycentric coordinate lies on the relative boundary, where this uniqueness requirement places no restriction on the number of lattice points.",
+      "clause": "unique-original-relative-interior",
+      "conclusion": "Together the type premise and the uniqueness premise say precisely that the center is the sole interior lattice point of the starting simplex.",
+      "definitions": "With affine independence, strictly positive normalized barycentric weights characterize relative interior in the affine hull.",
+      "dependencies": "The target relies on affine independence for the geometric meaning of strict positive coefficients and on the partition-lattice correspondence for the scope of the universal premise.",
+      "hypotheses": "The permuted type representation already puts the center in the relative interior. The added universal premise gives uniqueness among lattice points.",
+      "nonvacuity": "The fixed eight-part witness has its center as the only point with every barycentric coordinate positive, while its extra lattice points are on the boundary.",
+      "quantifiers": "Every lattice point in the relative interior of the given starting simplex must equal its center.",
+      "scope_and_credit": "The dossier Problem and Gap sections explicitly impose original interior uniqueness. Shlyk places uniqueness in his stated clean representation definition and leaves the input scope implicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A facet point or a point on a lower-dimensional face can qualify. An old vertex and an interior point both fail the candidate predicate.",
+      "clause": "extra-boundary-candidate",
+      "conclusion": "The point may be inserted from any qualifying location on the relative boundary. The input has no requirement fixing the number of additional boundary lattice points.",
+      "definitions": "Relative boundary is membership in the simplex together with failure of strict relative interior. The additional range condition excludes each old vertex.",
+      "dependencies": "InSimplex and InInterior distinguish nonnegative from strictly positive barycentric weights. Set.range supplies the set of original vertices.",
+      "hypotheses": "The starting family is affinely independent. The selected point is integral, and its membership in the starting convex hull makes it a partition of the same total.",
+      "nonvacuity": "The dossier exhibits a forced facet point and the fixed counterexample has five extra boundary lattice points to which the witness quantifier applies.",
+      "quantifiers": "The final existential can select any relative-boundary lattice point of the given start that lies outside the vertex range.",
+      "scope_and_credit": "The team explicitly allows multiple extra boundary points in the dossier and Blueprint. Shlyk describes a three-dimensional face barycenter in the motivating paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An update that loses dimension, leaves the center on the boundary, or retains even one other lattice point fails the required output.",
+      "clause": "one-update-and-clean-output",
+      "conclusion": "The output is four-dimensional and contains exactly its five vertices and the same center as lattice points. Membership of those six points follows from their role as vertices and interior center.",
+      "definitions": "The function update changes just the chosen vertex. Clean combines affine independence, strict relative interior of the original center in the update, and lattice-point exhaustion.",
+      "dependencies": "The definition of Clean uses the same affine independence, simplex membership, strict interior, and partition predicate as the input side. The target is a positive assertion and the fixed result proves its negation.",
+      "hypotheses": "The inserted point must be an extra lattice point of the starting boundary. All retained vertices and the inserted point are same-total lattice points.",
+      "nonvacuity": "The dossier gives clean updates under its single-extra-point hypothesis. The fixed counterexample blocks every qualifying replacement for its particular starting simplex.",
+      "quantifiers": "The conclusion jointly requests one qualifying lattice point and one index of the original five vertices. Every lattice point of the updated simplex is then accounted for.",
+      "scope_and_credit": "The clean output follows Shlyk’s definition in Section Three point Four. The dossier asks for a single replacement of the specified input and presents the fixed counterexample to that scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f5cdad7f6a368105b95dfebfb277498b0c85fd6358d92412403d7b04ed16b28c",
+  "repository": "lean4human/L4H-20261211-175651-F3CF-ShlykTypeTwentyOneOneStepCleanReduction",
+  "reviewer_operation": "site-review-qhqNabCCITg2AGpwp07yFsWt11Z9dFgCuB2FxPXQSFE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for the complete Trureturing question, from the positive total, the multiplicity carrier and the minimum representation length to the specified starting simplex, its coefficient permutation and sole interior lattice point. They cover the full choice of a nonvertex boundary point and one vertex and the requirement that the updated four-dimensional simplex contains precisely its five vertices and the same interior center as lattice points. Every integer point of a relevant hull is a same-total partition by convexity and the weighted sum equation. The fixed dossier refutes this full positive assertion in the same version.",
+  "source_digest": "67afe5287358040528d4d44622f772256fc2a1272352d633eee3cf82dc46db9a",
+  "target_id": "proposition"
+}
